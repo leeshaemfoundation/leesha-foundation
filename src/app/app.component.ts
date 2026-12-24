@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import {
   NavigationCancel,
   NavigationEnd,
@@ -15,8 +15,18 @@ import { LoadingService } from './services/loading.service';
 })
 export class AppComponent implements OnInit {
   title = 'LEESHA EMPOWERMENT FOUNDATION';
+  showScrollTop = false;
 
   constructor(private router: Router, private loadingService: LoadingService) {}
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.showScrollTop = window.scrollY > 280;
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   ngOnInit(): void {
     setTimeout(() => {

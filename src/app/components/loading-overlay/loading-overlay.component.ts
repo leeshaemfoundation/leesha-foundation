@@ -8,8 +8,7 @@ import { LoadingService } from '../../services/loading.service';
   styleUrls: ['./loading-overlay.component.scss']
 })
 export class LoadingOverlayComponent {
-  // Replace with your PNG path later (e.g. 'assets/loading-icon.png')
-  readonly iconSrc = 'assets/logo.jpg';
+  readonly iconSrc = 'assets/loading-icon.png';
 
   constructor(
     public loadingService: LoadingService,

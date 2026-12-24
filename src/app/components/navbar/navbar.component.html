@@ -1,7 +1,7 @@
-<header class="site-header">
+<header class="site-header" [class.transparent-hero]="isHome && !isScrolled && !mobileMenuOpen">
   <div class="container nav-wrapper">
     <a routerLink="/" class="brand" (click)="closeMenu()">
-      <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="brand-logo" />
+      <img src="assets/loading-icon.png" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="brand-logo" />
       <span class="brand-text">
         <span class="brand-name">{{ content.brand.name }}</span>
         <span class="brand-sub">{{ content.brand.subtitle }}</span>
@@ -11,6 +11,7 @@
     <button
       type="button"
       class="menu-toggle"
+      [class.open]="mobileMenuOpen"
       aria-label="Toggle navigation menu"
       [attr.aria-expanded]="mobileMenuOpen"
       (click)="toggleMenu()"
@@ -45,7 +46,7 @@
         </button>
       </div>
 
-      <a routerLink="/contact-us" class="btn btn-accent nav-cta" (click)="closeMenu()">{{ content.nav.contact }}</a>
+      <a routerLink="/contact-us" class="btn btn-primary nav-cta" (click)="closeMenu()">{{ content.nav.contact }}</a>
     </nav>
   </div>
 </header>

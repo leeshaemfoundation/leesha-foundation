@@ -32,7 +32,7 @@ body {
   margin: 0;
   font-family: 'Inter', 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background: linear-gradient(180deg, #fdf4e7 0%, #f8e3ed 50%, #fdf4e7 100%);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -62,11 +62,12 @@ a {
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 3.75rem 0;
+  background: linear-gradient(180deg, #fdf5ea 0%, #f8e4ee 100%);
 }
 
 .section-soft {
-  background-color: var(--color-bg-soft);
+  background: linear-gradient(135deg, #f5dce8 0%, #f3dfc2 100%);
 }
 
 .section-header {
@@ -121,11 +122,13 @@ a {
 .btn-primary {
   background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
   color: #ffffff;
+  box-shadow: 0 6px 18px rgba(94, 6, 50, 0.22);
 }
 
 .btn-primary:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(94, 6, 50, 0.3);
 }
 
 .btn-accent {
@@ -139,9 +142,10 @@ a {
 }
 
 .btn-outline {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.55);
   border-color: var(--color-primary);
   color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(94, 6, 50, 0.08);
 }
 
 .btn-outline:hover {
@@ -149,8 +153,8 @@ a {
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
+  background: linear-gradient(145deg, #fffaf2 0%, #fdeef5 58%, #f9e5cb 100%);
+  border: 1px solid rgba(217, 138, 22, 0.3);
   border-radius: var(--radius-md);
   padding: 1.5rem;
   box-shadow: 0 8px 24px rgba(94, 6, 50, 0.06), 0 2px 6px rgba(217, 138, 22, 0.05);

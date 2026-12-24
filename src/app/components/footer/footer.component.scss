@@ -1,49 +1,51 @@
 .site-footer {
-  background: #36041d;
+  background: linear-gradient(135deg, #2c0217 0%, #460424 100%);
   color: rgba(255, 255, 255, 0.88);
-  padding-top: 4rem;
+  padding-top: 2.25rem;
   border-top: 3px solid var(--color-accent);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-  gap: 2.5rem;
-  padding-bottom: 3rem;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  align-items: start;
 }
 
 .footer-brand-head {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
 }
 
 .footer-logo-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--color-accent);
-  background: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  padding: 4px;
+  object-fit: contain;
+  background: #fdf1dc;
 }
 
 .footer-logo {
   font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: #ffffff;
 }
 
 .site-footer p {
   color: rgba(255, 255, 255, 0.76);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  margin-bottom: 0;
 }
 
 .site-footer h4 {
   color: #fde68a;
-  font-size: 1rem;
-  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
 }
 
 .site-footer ul {
@@ -53,12 +55,12 @@
 }
 
 .site-footer li {
-  margin-bottom: 0.55rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.86rem;
 }
 
 .site-footer a {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   transition: color 0.2s ease;
 }
 
@@ -66,16 +68,10 @@
   color: #fbbf24;
 }
 
-.footer-cta {
-  margin-top: 1rem;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.88rem;
-}
-
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 1.25rem 0;
-  font-size: 0.85rem;
+  padding: 0.95rem 0;
+  font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -83,17 +79,12 @@
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-@media (max-width: 900px) {
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 580px) {
+@media (max-width: 720px) {
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
   }
 }

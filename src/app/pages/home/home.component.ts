@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FoundationEvent, NewsItem, SITE_CONTENT, SiteContent } from '../../data/foundation-data';
 import { FoundationDataService } from '../../services/foundation-data.service';
 import { ImageUploadService } from '../../services/image-upload.service';
@@ -9,47 +9,12 @@ import { LanguageService } from '../../services/language.service';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit, OnDestroy {
-  @ViewChild('eventsTrack') eventsTrack?: ElementRef<HTMLDivElement>;
-  private autoSlideTimer?: ReturnType<typeof setInterval>;
-  private isHovered = false;
-
+export class HomeComponent {
   constructor(
     public langService: LanguageService,
     private dataService: FoundationDataService,
     private imageUpload: ImageUploadService
   ) {}
-
-  ngOnInit(): void {
-    this.autoSlideTimer = setInterval(() => {
-      if (!this.isHovered) {
-        this.slideEvents(1);
-      }
-    }, 3500);
-  }
-
-  ngOnDestroy(): void {
-    if (this.autoSlideTimer) {
-      clearInterval(this.autoSlideTimer);
-    }
-  }
-
-  pauseAutoSlide(paused: boolean): void {
-    this.isHovered = paused;
-  }
-
-  slideEvents(direction: -1 | 1): void {
-    const el = this.eventsTrack?.nativeElement;
-    if (!el) return;
-    const step = 300;
-    if (direction === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
-      el.scrollTo({ left: 0, behavior: 'smooth' });
-    } else if (direction === -1 && el.scrollLeft <= 10) {
-      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
-    } else {
-      el.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-  }
 
   get content(): SiteContent {
     return SITE_CONTENT[this.langService.currentLang];

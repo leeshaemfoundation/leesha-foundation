@@ -1,21 +1,16 @@
 <section class="hero">
-  <div class="hero-glow"></div>
   <div class="container hero-grid">
     <div class="hero-content">
-      <span class="hero-badge">{{ content.brand.name }}</span>
       <h1>{{ content.brand.tagline }}</h1>
       <p>{{ content.brand.description }}</p>
       <div class="hero-actions">
-        <a routerLink="/initiatives" class="btn btn-gold">{{ content.home.exploreBtn }}</a>
-        <a routerLink="/contact-us" class="btn btn-hero-outline">{{ content.home.contactBtn }}</a>
+        <a routerLink="/initiatives" class="btn btn-primary">{{ content.home.exploreBtn }}</a>
+        <a routerLink="/contact-us" class="btn btn-outline">{{ content.home.contactBtn }}</a>
       </div>
     </div>
 
-    <div class="hero-emblem-stage">
-      <div class="emblem-halo">
-        <div class="emblem-ring-outer"></div>
-        <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="hero-logo-grand" />
-      </div>
+    <div class="hero-crest-stage">
+      <img src="assets/loading-icon.png" alt="LEESHA EMPOWERMENT FOUNDATION" class="hero-png-emblem" />
     </div>
   </div>
 
@@ -42,7 +37,11 @@
     </div>
 
     <div class="grid-5">
-      <article *ngFor="let area of content.focusAreas" class="card focus-card">
+      <article
+        *ngFor="let area of content.focusAreas; let i = index"
+        class="card focus-card"
+        [style.animation-delay]="(i * 110) + 'ms'"
+      >
         <div class="focus-icon">{{ area.title.charAt(0) }}</div>
         <h3>{{ area.title }}</h3>
         <p>{{ area.description }}</p>
@@ -100,20 +99,11 @@
         <span class="section-eyebrow">{{ content.home.eventsEyebrow }}</span>
         <h2 class="section-title">{{ content.home.eventsTitle }}</h2>
       </div>
-      <div class="carousel-controls">
-        <button type="button" class="slide-btn" aria-label="Previous event" (click)="slideEvents(-1)">&lsaquo;</button>
-        <button type="button" class="slide-btn" aria-label="Next event" (click)="slideEvents(1)">&rsaquo;</button>
-        <a routerLink="/events" class="btn btn-outline">{{ content.home.allEventsBtn }}</a>
-      </div>
+      <a routerLink="/events" class="btn btn-outline">{{ content.home.allEventsBtn }}</a>
     </div>
 
-    <div
-      #eventsTrack
-      class="events-carousel"
-      (mouseenter)="pauseAutoSlide(true)"
-      (mouseleave)="pauseAutoSlide(false)"
-    >
-      <a *ngFor="let evt of events" [routerLink]="['/events', evt.id]" class="editorial-card compact-event-card">
+    <div class="grid-3">
+      <a *ngFor="let evt of events | slice:0:3" [routerLink]="['/events', evt.id]" class="editorial-card compact-event-card">
         <div class="card-media compact-media">
           <img
             *ngIf="evt.imageUrl"
@@ -123,7 +113,7 @@
             decoding="async"
           />
           <div *ngIf="!evt.imageUrl" class="media-fallback">
-            <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION" loading="lazy" />
+            <img src="assets/loading-icon.png" alt="LEESHA EMPOWERMENT FOUNDATION" loading="lazy" />
           </div>
         </div>
         <div class="card-body compact-body">
@@ -167,18 +157,5 @@
       <p>{{ content.home.transparencyDesc }}</p>
     </div>
     <a routerLink="/about-us" class="btn btn-primary">{{ content.home.governanceBtn }}</a>
-  </div>
-</section>
-
-<section class="cta-banner">
-  <div class="container cta-inner">
-    <div>
-      <h2>{{ content.home.ctaTitle }}</h2>
-      <p>{{ content.home.ctaDesc }}</p>
-    </div>
-    <div class="cta-actions">
-      <a routerLink="/contact-us" class="btn btn-accent">{{ content.home.contactBtn }}</a>
-      <a routerLink="/initiatives" class="btn btn-hero-outline">{{ content.home.exploreBtn }}</a>
-    </div>
   </div>
 </section>

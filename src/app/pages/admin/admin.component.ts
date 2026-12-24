@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
+import { CONSTANTS } from '../../environments/constants';
 import {
   CustomEventRecord,
   CustomGalleryRecord,
@@ -15,6 +16,11 @@ import { LoadingService } from '../../services/loading.service';
   styleUrls: ['./admin.component.scss']
 })
 export class AdminComponent {
+  private readonly authStorageKey = 'lef_admin_auth';
+  isAuthenticated = this.checkStoredAuth();
+  loginForm = { username: '', password: '' };
+  loginError = '';
+
   // Dashboard views: 'home' shows ONLY the 2 main cards; 'settings' and 'content' open dedicated pages
   activeView: 'home' | 'settings' | 'content' = 'home';
 
@@ -25,6 +31,9 @@ export class AdminComponent {
 
   selectedEventDetail: CustomEventRecord | null = null;
   editingEventId: string | null = null;
+  previewList: Array<{ url: string; title: string }> = [];
+  previewIndex: number | null = null;
+  zoomScale = 1;
 
   uploadMessage = '';
   uploadError = '';
@@ -83,6 +92,40 @@ export class AdminComponent {
     this.settingsForm = { ...this.dataService.getWebsiteSettings() };
   }
 
+  login(): void {
+    const u = this.loginForm.username.trim();
+    const p = this.loginForm.password;
+    if (u === CONSTANTS.admin.username && p === CONSTANTS.admin.password) {
+      this.isAuthenticated = true;
+      this.loginError = '';
+      this.loginForm = { username: '', password: '' };
+      try {
+        sessionStorage.setItem(this.authStorageKey, 'true');
+      } catch {
+        // Ignore storage errors
+      }
+    } else {
+      this.loginError = 'Invalid username or password.';
+    }
+  }
+
+  logout(): void {
+    this.isAuthenticated = false;
+    try {
+      sessionStorage.removeItem(this.authStorageKey);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  private checkStoredAuth(): boolean {
+    try {
+      return sessionStorage.getItem(this.authStorageKey) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
   get customEvents(): CustomEventRecord[] {
     return this.dataService.getCustomEvents();
   }
@@ -101,6 +144,92 @@ export class AdminComponent {
 
   optimize(url: string | undefined, width = 400): string {
     return this.imageUpload.optimizeUrl(url, width);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent): void {
+    if (this.previewIndex === null) return;
+    if (event.key === 'Escape') {
+      this.closePreview();
+    } else if (event.key === 'ArrowRight') {
+      this.nextPreview(event);
+    } else if (event.key === 'ArrowLeft') {
+      this.prevPreview(event);
+    } else if (event.key === '+' || event.key === '=') {
+      this.zoomIn(event);
+    } else if (event.key === '-') {
+      this.zoomOut(event);
+    }
+  }
+
+  openPreview(
+    url: string | undefined,
+    title = '',
+    photos?: CustomGalleryRecord[]
+  ): void {
+    if (!url) return;
+    const source = photos || this.customGallery;
+    this.previewList = source
+      .filter((p) => !!p.imageUrl)
+      .map((p) => ({ url: p.imageUrl, title: p.titleEn }));
+    const idx = this.previewList.findIndex((p) => p.url === url);
+    if (idx === -1) {
+      this.previewList = [{ url, title }];
+      this.previewIndex = 0;
+    } else {
+      this.previewIndex = idx;
+    }
+    this.zoomScale = 1;
+  }
+
+  closePreview(): void {
+    this.previewIndex = null;
+    this.previewList = [];
+    this.zoomScale = 1;
+  }
+
+  prevPreview(e: Event): void {
+    e.stopPropagation();
+    if (this.previewIndex === null || this.previewList.length === 0) return;
+    this.previewIndex = (this.previewIndex - 1 + this.previewList.length) % this.previewList.length;
+    this.zoomScale = 1;
+  }
+
+  nextPreview(e: Event): void {
+    e.stopPropagation();
+    if (this.previewIndex === null || this.previewList.length === 0) return;
+    this.previewIndex = (this.previewIndex + 1) % this.previewList.length;
+    this.zoomScale = 1;
+  }
+
+  zoomIn(e: Event): void {
+    e.stopPropagation();
+    this.zoomScale = Math.min(3, +(this.zoomScale + 0.35).toFixed(2));
+  }
+
+  zoomOut(e: Event): void {
+    e.stopPropagation();
+    this.zoomScale = Math.max(0.75, +(this.zoomScale - 0.35).toFixed(2));
+  }
+
+  resetZoom(e: Event): void {
+    e.stopPropagation();
+    this.zoomScale = 1;
+  }
+
+  toggleZoom(e: Event): void {
+    e.stopPropagation();
+    this.zoomScale = this.zoomScale > 1 ? 1 : 1.75;
+  }
+
+  onPreviewWheel(e: WheelEvent): void {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.deltaY < 0) {
+      this.zoomIn(e);
+    } else {
+      this.zoomOut(e);
+    }
   }
 
   openView(view: 'home' | 'settings' | 'content'): void {

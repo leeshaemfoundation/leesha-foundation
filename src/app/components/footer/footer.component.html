@@ -2,32 +2,10 @@
   <div class="container footer-grid">
     <div class="footer-brand">
       <div class="footer-brand-head">
-        <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="footer-logo-img" />
+        <img src="assets/loading-icon.png" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="footer-logo-img" />
         <div class="footer-logo">{{ content.brand.name }}</div>
       </div>
       <p>{{ content.brand.description }}</p>
-    </div>
-
-    <div>
-      <h4>{{ content.footer.quickLinks }}</h4>
-      <ul>
-        <li><a routerLink="/">{{ content.nav.home }}</a></li>
-        <li><a routerLink="/about-us">{{ content.nav.about }}</a></li>
-        <li><a routerLink="/initiatives">{{ content.nav.initiatives }}</a></li>
-        <li><a routerLink="/events">{{ content.nav.events }}</a></li>
-        <li><a routerLink="/gallery">{{ content.nav.gallery }}</a></li>
-        <li><a routerLink="/news-and-media">{{ content.nav.news }}</a></li>
-        <li><a routerLink="/admin">Admin Studio</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4>{{ content.footer.focusAreas }}</h4>
-      <ul>
-        <li *ngFor="let area of content.focusAreas">
-          <a routerLink="/initiatives">{{ area.title }}</a>
-        </li>
-      </ul>
     </div>
 
     <div>
@@ -37,14 +15,12 @@
         <li><strong>{{ content.contactPage.phoneLabel }}:</strong> {{ settings.phone }}</li>
         <li><strong>{{ content.contactPage.addressLabel }}:</strong> {{ settings.address }}</li>
       </ul>
-      <a routerLink="/contact-us" class="btn btn-accent footer-cta">{{ content.nav.contact }}</a>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div class="container bottom-inner">
       <span>&copy; {{ currentYear }} {{ content.brand.name }}. {{ content.footer.rights }}</span>
-      <span>{{ content.footer.builtWith }}</span>
     </div>
   </div>
 </footer>

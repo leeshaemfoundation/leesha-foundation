@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
+import { Router } from '@angular/router';
 import { SITE_CONTENT, SiteContent } from '../../data/foundation-data';
 import { AppLanguage, LanguageService } from '../../services/language.service';
 
@@ -9,8 +10,18 @@ import { AppLanguage, LanguageService } from '../../services/language.service';
 })
 export class NavbarComponent {
   mobileMenuOpen = false;
+  isScrolled = false;
 
-  constructor(public langService: LanguageService) {}
+  constructor(public langService: LanguageService, private router: Router) {}
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.isScrolled = window.scrollY > 24;
+  }
+
+  get isHome(): boolean {
+    return this.router.url === '/' || this.router.url === '';
+  }
 
   get content(): SiteContent {
     return SITE_CONTENT[this.langService.currentLang];
