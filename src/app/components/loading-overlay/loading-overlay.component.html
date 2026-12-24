@@ -1,0 +1,8 @@
+<div class="loading-backdrop" *ngIf="loadingService.loading$ | async" role="status" aria-live="polite">
+  <div class="loader-box">
+    <div class="spinner-ring">
+      <img [src]="iconSrc" alt="LEESHA EMPOWERMENT FOUNDATION Loading" class="rotating-logo" />
+    </div>
+    <p class="loading-label">{{ loadingText }}</p>
+  </div>
+</div>

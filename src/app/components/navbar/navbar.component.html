@@ -1,0 +1,51 @@
+<header class="site-header">
+  <div class="container nav-wrapper">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="brand-logo" />
+      <span class="brand-text">
+        <span class="brand-name">{{ content.brand.name }}</span>
+        <span class="brand-sub">{{ content.brand.subtitle }}</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="mobileMenuOpen"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="mobileMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">{{ content.nav.home }}</a>
+      <a routerLink="/about-us" routerLinkActive="active" (click)="closeMenu()">{{ content.nav.about }}</a>
+      <a routerLink="/initiatives" routerLinkActive="active" (click)="closeMenu()">{{ content.nav.initiatives }}</a>
+      <a routerLink="/events" routerLinkActive="active" (click)="closeMenu()">{{ content.nav.events }}</a>
+      <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenu()">{{ content.nav.gallery }}</a>
+      <a routerLink="/news-and-media" routerLinkActive="active" (click)="closeMenu()">{{ content.nav.news }}</a>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          [class.active]="currentLang === 'en'"
+          (click)="setLang('en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          [class.active]="currentLang === 'te'"
+          (click)="setLang('te')"
+        >
+          తెలుగు
+        </button>
+      </div>
+
+      <a routerLink="/contact-us" class="btn btn-accent nav-cta" (click)="closeMenu()">{{ content.nav.contact }}</a>
+    </nav>
+  </div>
+</header>

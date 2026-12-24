@@ -1,0 +1,515 @@
+<div class="dashboard-shell">
+  <!-- LEFT SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Admin Dashboard</div>
+    <nav class="sidebar-nav">
+      <button type="button" [class.active]="activeView === 'home'" (click)="openView('home')">
+        Overview
+      </button>
+      <button type="button" [class.active]="activeView === 'settings'" (click)="openView('settings')">
+        Website Settings
+      </button>
+      <button type="button" [class.active]="activeView === 'content'" (click)="openView('content')">
+        Content &amp; Media
+      </button>
+      <button type="button" class="disabled-nav" disabled title="Coming soon">
+        Visitor Count (Soon)
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="dashboard-main">
+    <div *ngIf="uploadProgress.active" class="progress-card">
+      <div class="progress-head">
+        <strong>Uploading images ({{ uploadProgress.current }} of {{ uploadProgress.total }})...</strong>
+        <span>{{ uploadProgress.percent }}%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="uploadProgress.percent"></div>
+      </div>
+    </div>
+
+    <div *ngIf="uploadMessage" class="alert success">{{ uploadMessage }}</div>
+    <div *ngIf="uploadError" class="alert error">{{ uploadError }}</div>
+
+    <!-- 1. LANDING OVERVIEW: ONLY TWO CARDS -->
+    <div *ngIf="activeView === 'home'" class="overview-wrap">
+      <div class="view-header">
+        <h1>Welcome to Admin Dashboard</h1>
+        <p>Select a section below to manage your foundation website.</p>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="card hub-card" (click)="openView('settings')">
+          <span class="section-eyebrow">Settings</span>
+          <h2>Website Settings</h2>
+          <p>Update contact email, phone numbers, office location, and home page impact numbers.</p>
+          <span class="hub-cta">Open Website Settings &rarr;</span>
+        </button>
+
+        <button type="button" class="card hub-card" (click)="openView('content')">
+          <span class="section-eyebrow">Media &amp; Content</span>
+          <h2>Content &amp; Media Details</h2>
+          <p>View existing events &amp; photos, edit/publish events, and multi-upload compressed images to ImageKit.</p>
+          <span class="hub-cta">Open Content &amp; Media &rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. WEBSITE SETTINGS PAGE -->
+    <div *ngIf="activeView === 'settings'" class="card">
+      <div class="view-header-row">
+        <div>
+          <h2>Website Settings</h2>
+          <p>Changes here update the Home Page, Footer, and Contact Us page.</p>
+        </div>
+        <button type="button" class="btn-small" (click)="openView('home')">&larr; Back</button>
+      </div>
+
+      <form class="admin-form" (ngSubmit)="saveSettings()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Email</label>
+            <input type="email" name="setEmail" [(ngModel)]="settingsForm.email" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="setPhone" [(ngModel)]="settingsForm.phone" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Office Location / Address</label>
+          <input type="text" name="setAddress" [(ngModel)]="settingsForm.address" required>
+        </div>
+
+        <h4>Impact Numbers</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stat 1 Number</label>
+            <input type="text" name="s1v" [(ngModel)]="settingsForm.stat1Value">
+          </div>
+          <div class="form-group">
+            <label>Stat 1 Label</label>
+            <input type="text" name="s1l" [(ngModel)]="settingsForm.stat1Label">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stat 2 Number</label>
+            <input type="text" name="s2v" [(ngModel)]="settingsForm.stat2Value">
+          </div>
+          <div class="form-group">
+            <label>Stat 2 Label</label>
+            <input type="text" name="s2l" [(ngModel)]="settingsForm.stat2Label">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stat 3 Number</label>
+            <input type="text" name="s3v" [(ngModel)]="settingsForm.stat3Value">
+          </div>
+          <div class="form-group">
+            <label>Stat 3 Label</label>
+            <input type="text" name="s3l" [(ngModel)]="settingsForm.stat3Label">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stat 4 Number</label>
+            <input type="text" name="s4v" [(ngModel)]="settingsForm.stat4Value">
+          </div>
+          <div class="form-group">
+            <label>Stat 4 Label</label>
+            <input type="text" name="s4l" [(ngModel)]="settingsForm.stat4Label">
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Save Website Settings</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. CONTENT & MEDIA PAGE (2 TABS: EXISTING vs UPLOAD) -->
+    <div *ngIf="activeView === 'content'">
+      <div class="view-header-row">
+        <div>
+          <h2>Content &amp; Media Details</h2>
+          <p>Images are automatically compressed in high quality and uploaded to ImageKit.</p>
+        </div>
+        <button type="button" class="btn-small" (click)="openView('home')">&larr; Back</button>
+      </div>
+
+      <div class="tab-bar">
+        <button type="button" [class.active]="contentTab === 'existing'" (click)="setContentTab('existing')">
+          Existing Content ({{ customEvents.length + customGallery.length + customNewsLetters.length }})
+        </button>
+        <button type="button" [class.active]="contentTab === 'upload'" (click)="setContentTab('upload')">
+          + Upload / Create New
+        </button>
+      </div>
+
+      <!-- TAB 1: EXISTING CONTENT -->
+      <div *ngIf="contentTab === 'existing'">
+        <div class="sub-filter" *ngIf="!selectedEventDetail">
+          <button type="button" [class.active]="existingType === 'events'" (click)="existingType = 'events'">
+            Events ({{ customEvents.length }})
+          </button>
+          <button type="button" [class.active]="existingType === 'gallery'" (click)="existingType = 'gallery'">
+            Gallery Photos ({{ customGallery.length }})
+          </button>
+          <button type="button" [class.active]="existingType === 'news'" (click)="existingType = 'news'">
+            News &amp; Letters ({{ customNewsLetters.length }})
+          </button>
+        </div>
+
+        <!-- EXISTING EVENT DETAIL VIEW -->
+        <div *ngIf="selectedEventDetail as evt" class="card">
+          <div class="view-header-row">
+            <div>
+              <span class="pub-badge" [class.published]="evt.isPublished">
+                {{ evt.isPublished ? 'Published on Main Page' : 'Draft (Hidden)' }}
+              </span>
+              <h3>{{ evt.titleEn }}</h3>
+              <div class="meta">{{ evt.statusKey }} &bull; {{ evt.date }} &bull; {{ evt.location }}</div>
+            </div>
+            <button type="button" class="btn-small" (click)="closeEventDetail()">&larr; Back to Events</button>
+          </div>
+
+          <div class="detail-edit-grid">
+            <div class="detail-media-col">
+              <div class="detail-cover-box">
+                <img
+                  *ngIf="evt.imageUrl"
+                  [src]="optimize(evt.imageUrl, 600)"
+                  [alt]="evt.titleEn"
+                  loading="lazy"
+                  class="detail-cover-fit"
+                />
+                <span *ngIf="!evt.imageUrl" class="empty-msg">No cover photo</span>
+              </div>
+              <div class="event-actions">
+                <button type="button" class="btn-small accent" (click)="togglePublishEvent(evt)">
+                  {{ evt.isPublished ? 'Unpublish' : 'Publish to Main Page' }}
+                </button>
+                <button type="button" class="btn-delete" (click)="deleteEvent(evt.id)">Delete Event</button>
+              </div>
+            </div>
+
+            <form class="admin-form" (ngSubmit)="saveInlineEventEdit(evt)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Title (English)</label>
+                  <input type="text" name="inlineTitleEn" [(ngModel)]="evt.titleEn" required>
+                </div>
+                <div class="form-group">
+                  <label>Title (Telugu)</label>
+                  <input type="text" name="inlineTitleTe" [(ngModel)]="evt.titleTe">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Date</label>
+                  <input type="date" name="inlineDate" [(ngModel)]="evt.date" required>
+                </div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select name="inlineStatus" [(ngModel)]="evt.statusKey">
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Recent">Recent</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" name="inlineLoc" [(ngModel)]="evt.location" required>
+              </div>
+
+              <div class="form-group">
+                <label>Summary (English)</label>
+                <textarea name="inlineSumEn" rows="3" [(ngModel)]="evt.summaryEn" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Summary (Telugu)</label>
+                <textarea name="inlineSumTe" rows="2" [(ngModel)]="evt.summaryTe"></textarea>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" [disabled]="isUploading">Save Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="view-header-row">
+            <h4>Uploaded Photos for This Event ({{ getPhotosForEvent(evt.id).length }})</h4>
+            <label class="btn btn-outline upload-inline-btn">
+              + Add More Photos (Multi-Upload)
+              <input type="file" multiple accept="image/*" hidden (change)="onAddPhotosToExistingEvent($event, evt)" />
+            </label>
+          </div>
+
+          <p *ngIf="getPhotosForEvent(evt.id).length === 0" class="empty-msg">No additional photos uploaded for this event yet.</p>
+          <div class="photo-grid" *ngIf="getPhotosForEvent(evt.id).length > 0">
+            <div *ngFor="let photo of getPhotosForEvent(evt.id)" class="photo-tile">
+              <img [src]="optimize(photo.imageUrl, 400)" [alt]="photo.titleEn" loading="lazy" />
+              <button type="button" class="btn-delete" (click)="deleteGallery(photo.id)">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXISTING EVENTS LIST -->
+        <div *ngIf="existingType === 'events' && !selectedEventDetail" class="card">
+          <p *ngIf="customEvents.length === 0" class="empty-msg">No events yet. Switch to "+ Upload / Create New" to add one.</p>
+          <div *ngFor="let evt of customEvents" class="event-admin-item">
+            <div class="event-admin-top" (click)="openEventDetail(evt)" style="cursor:pointer;">
+              <img *ngIf="evt.imageUrl" [src]="optimize(evt.imageUrl, 200)" [alt]="evt.titleEn" loading="lazy" class="thumb-sm" />
+              <div class="event-admin-info">
+                <div class="title-line">
+                  <strong>{{ evt.titleEn }}</strong>
+                  <span class="pub-badge" [class.published]="evt.isPublished">
+                    {{ evt.isPublished ? 'Published' : 'Draft' }}
+                  </span>
+                </div>
+                <div class="meta">{{ evt.statusKey }} &bull; {{ evt.date }} &bull; {{ evt.location }} &bull; {{ getPhotosForEvent(evt.id).length }} photos</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn-small" (click)="openEventDetail(evt)">Open &amp; View Photos</button>
+              <button type="button" class="btn-small" (click)="editEvent(evt)">Edit</button>
+              <button type="button" class="btn-small accent" (click)="togglePublishEvent(evt)">
+                {{ evt.isPublished ? 'Unpublish' : 'Publish' }}
+              </button>
+              <button type="button" class="btn-delete" (click)="deleteEvent(evt.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXISTING GALLERY LIST -->
+        <div *ngIf="existingType === 'gallery'" class="card">
+          <p *ngIf="customGallery.length === 0" class="empty-msg">No gallery photos uploaded yet.</p>
+          <div class="photo-grid" *ngIf="customGallery.length > 0">
+            <div *ngFor="let item of customGallery" class="photo-tile">
+              <img [src]="optimize(item.imageUrl, 400)" [alt]="item.titleEn" loading="lazy" />
+              <div class="meta">{{ item.titleEn }}</div>
+              <button type="button" class="btn-delete" (click)="deleteGallery(item.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXISTING NEWS & LETTERS LIST -->
+        <div *ngIf="existingType === 'news'" class="card">
+          <p *ngIf="customNewsLetters.length === 0" class="empty-msg">No news or letters published yet.</p>
+          <div *ngFor="let item of customNewsLetters" class="saved-item">
+            <div class="event-admin-top">
+              <img *ngIf="item.attachmentUrl" [src]="optimize(item.attachmentUrl, 200)" [alt]="item.titleEn" loading="lazy" class="thumb-sm" />
+              <div>
+                <strong>{{ item.titleEn }}</strong>
+                <div class="meta">{{ item.docType }} &bull; {{ item.date }}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-delete" (click)="deleteNewsLetter(item.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD / CREATE NEW -->
+      <div *ngIf="contentTab === 'upload'">
+        <div class="sub-filter">
+          <button type="button" [class.active]="uploadType === 'event'" (click)="uploadType = 'event'">
+            {{ editingEventId ? 'Editing Event' : 'New Event' }}
+          </button>
+          <button type="button" [class.active]="uploadType === 'gallery'" (click)="uploadType = 'gallery'">
+            Upload Gallery Photos (Multi)
+          </button>
+          <button type="button" [class.active]="uploadType === 'news'" (click)="uploadType = 'news'">
+            New News / Newspaper / Letter
+          </button>
+        </div>
+
+        <!-- UPLOAD EVENT FORM -->
+        <form *ngIf="uploadType === 'event'" class="card admin-form">
+          <div class="form-head">
+            <h3>{{ editingEventId ? 'Edit Event' : 'Create New Event' }}</h3>
+            <button *ngIf="editingEventId" type="button" class="btn-small" (click)="cancelEditEvent()">Cancel Edit</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Event Title (English) *</label>
+              <input type="text" name="evtTitleEn" [(ngModel)]="eventForm.titleEn" required>
+            </div>
+            <div class="form-group">
+              <label>Event Title (Telugu - Optional)</label>
+              <input type="text" name="evtTitleTe" [(ngModel)]="eventForm.titleTe">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" name="evtDate" [(ngModel)]="eventForm.date" required>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select name="evtStatus" [(ngModel)]="eventForm.statusKey">
+                <option value="Upcoming">Upcoming</option>
+                <option value="Recent">Recent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Location *</label>
+            <input type="text" name="evtLoc" [(ngModel)]="eventForm.location" required>
+          </div>
+
+          <div class="form-group">
+            <label>Summary (English) *</label>
+            <textarea name="evtSumEn" rows="3" [(ngModel)]="eventForm.summaryEn" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Summary (Telugu - Optional)</label>
+            <textarea name="evtSumTe" rows="2" [(ngModel)]="eventForm.summaryTe"></textarea>
+          </div>
+
+          <div class="upload-box">
+            <label>Event Cover Photo (Auto-Compressed &amp; Uploaded to ImageKit)</label>
+            <input type="file" accept="image/*" (change)="onEventCoverSelected($event)" />
+            <img *ngIf="eventForm.imageUrl" [src]="optimize(eventForm.imageUrl, 500)" alt="Cover preview" loading="lazy" class="preview-img" />
+          </div>
+
+          <div class="upload-box">
+            <label>Event Gallery Photos (Multi-Upload, Auto-Compressed)</label>
+            <input type="file" multiple accept="image/*" (change)="onEventMultiPhotosSelected($event)" />
+            <div class="photo-grid" *ngIf="pendingEventPhotos.length > 0">
+              <div *ngFor="let p of pendingEventPhotos" class="photo-tile">
+                <img [src]="optimize(p.url, 300)" alt="Uploaded preview" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" [disabled]="isUploading" (click)="saveEvent(false)">
+              Save as Draft
+            </button>
+            <button type="button" class="btn btn-primary" [disabled]="isUploading" (click)="saveEvent(true)">
+              Save &amp; Publish to Website
+            </button>
+          </div>
+        </form>
+
+        <!-- UPLOAD GALLERY MULTI FORM -->
+        <form *ngIf="uploadType === 'gallery'" class="card admin-form" (ngSubmit)="saveGalleryBatch()">
+          <h3>Upload Gallery Photos (Multi-Upload)</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Photo Title (English) *</label>
+              <input type="text" name="galTitleEn" [(ngModel)]="galleryForm.titleEn" required>
+            </div>
+            <div class="form-group">
+              <label>Photo Title (Telugu - Optional)</label>
+              <input type="text" name="galTitleTe" [(ngModel)]="galleryForm.titleTe">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select name="galCat" [(ngModel)]="galleryForm.category">
+                <option value="Women Empowerment">Women Empowerment</option>
+                <option value="Education & Skills">Education &amp; Skills</option>
+                <option value="Health & Wellbeing">Health &amp; Wellbeing</option>
+                <option value="Child Support">Child Support</option>
+                <option value="Community Care">Community Care</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Link to Event (Optional)</label>
+              <select name="galEvt" [(ngModel)]="galleryForm.eventId">
+                <option value="">-- General Gallery --</option>
+                <option *ngFor="let evt of customEvents" [value]="evt.id">{{ evt.titleEn }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Caption (English)</label>
+            <textarea name="galCapEn" rows="2" [(ngModel)]="galleryForm.captionEn"></textarea>
+          </div>
+
+          <div class="upload-box">
+            <label>Select One or Multiple Photos (Auto-Compressed &amp; Uploaded to ImageKit) *</label>
+            <input type="file" multiple accept="image/*" (change)="onGalleryMultiSelected($event)" />
+            <div class="photo-grid" *ngIf="pendingGalleryPhotos.length > 0">
+              <div *ngFor="let p of pendingGalleryPhotos" class="photo-tile">
+                <img [src]="optimize(p.url, 300)" alt="Uploaded preview" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="isUploading || pendingGalleryPhotos.length === 0">
+            Save {{ pendingGalleryPhotos.length || '' }} Photo(s)
+          </button>
+        </form>
+
+        <!-- UPLOAD NEWS / NEWSPAPER / LETTER FORM -->
+        <form *ngIf="uploadType === 'news'" class="card admin-form" (ngSubmit)="saveNewsLetter()">
+          <h3>Publish News / Newspaper Clipping / Official Letter</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Document Type</label>
+              <select name="nlType" [(ngModel)]="newsForm.docType">
+                <option value="Official Letter">Official Letter</option>
+                <option value="News">News / Newspaper</option>
+                <option value="Press Release">Press Release</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" name="nlDate" [(ngModel)]="newsForm.date">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title (English) *</label>
+              <input type="text" name="nlTitleEn" [(ngModel)]="newsForm.titleEn" required>
+            </div>
+            <div class="form-group">
+              <label>Title (Telugu - Optional)</label>
+              <input type="text" name="nlTitleTe" [(ngModel)]="newsForm.titleTe">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Source / Newspaper Name</label>
+            <input type="text" name="nlSource" [(ngModel)]="newsForm.source">
+          </div>
+
+          <div class="form-group">
+            <label>Summary (English) *</label>
+            <textarea name="nlSumEn" rows="3" [(ngModel)]="newsForm.summaryEn" required></textarea>
+          </div>
+
+          <div class="upload-box">
+            <label>Cover Photo / Scanned Letter / Newspaper Image (Auto-Compressed)</label>
+            <input type="file" accept="image/*" (change)="onNewsCoverSelected($event)" />
+            <img *ngIf="newsForm.attachmentUrl" [src]="optimize(newsForm.attachmentUrl, 500)" alt="Cover preview" loading="lazy" class="preview-img" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="isUploading">Publish Item</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

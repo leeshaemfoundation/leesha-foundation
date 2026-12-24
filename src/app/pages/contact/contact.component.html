@@ -1,0 +1,70 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ content.contactPage.bannerTitle }}</h1>
+    <p>{{ content.contactPage.bannerDesc }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="card">
+      <h3>{{ content.contactPage.infoTitle }}</h3>
+      <p>{{ content.contactPage.infoDesc }}</p>
+      <div class="info-item">
+        <strong>{{ content.contactPage.orgLabel }}</strong>
+        <span>{{ content.brand.name }}</span>
+      </div>
+      <div class="info-item">
+        <strong>{{ content.contactPage.emailLabel }}</strong>
+        <a [href]="'mailto:' + settings.email">{{ settings.email }}</a>
+      </div>
+      <div class="info-item">
+        <strong>{{ content.contactPage.phoneLabel }}</strong>
+        <span>{{ settings.phone }}</span>
+      </div>
+      <div class="info-item">
+        <strong>{{ content.contactPage.addressLabel }}</strong>
+        <span>{{ settings.address }}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>{{ content.contactPage.formTitle }}</h3>
+
+      <div *ngIf="submitted" class="success-box">
+        <h4>{{ content.contactPage.successTitle }}</h4>
+        <p>
+          {{ content.contactPage.successDesc }}
+          <a [href]="'mailto:' + content.brand.email">{{ content.brand.email }}</a>.
+        </p>
+        <button type="button" class="btn btn-outline" (click)="resetForm()">{{ content.contactPage.sendAnotherBtn }}</button>
+      </div>
+
+      <form *ngIf="!submitted" (ngSubmit)="submitForm()" class="contact-form">
+        <div class="form-group">
+          <label for="name">{{ content.contactPage.nameLabel }}</label>
+          <input id="name" name="name" type="text" [(ngModel)]="formData.name" required [placeholder]="content.contactPage.namePlaceholder">
+        </div>
+
+        <div class="form-group">
+          <label for="email">{{ content.contactPage.emailLabel }}</label>
+          <input id="email" name="email" type="email" [(ngModel)]="formData.email" required [placeholder]="content.contactPage.emailPlaceholder">
+        </div>
+
+        <div class="form-group">
+          <label for="subject">{{ content.contactPage.subjectLabel }}</label>
+          <select id="subject" name="subject" [(ngModel)]="formData.subject">
+            <option *ngFor="let sub of content.contactPage.subjects" [value]="sub">{{ sub }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">{{ content.contactPage.messageLabel }}</label>
+          <textarea id="message" name="message" rows="4" [(ngModel)]="formData.message" required [placeholder]="content.contactPage.messagePlaceholder"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">{{ content.contactPage.sendBtn }}</button>
+      </form>
+    </div>
+  </div>
+</section>

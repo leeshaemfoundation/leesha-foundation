@@ -1,0 +1,33 @@
+<section class="editorial-header">
+  <div class="container">
+    <span class="section-eyebrow">{{ content.nav.news }}</span>
+    <h1>{{ content.newsPage.bannerTitle }}</h1>
+    <p>{{ content.newsPage.bannerDesc }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-3">
+    <article *ngFor="let item of newsItems" class="editorial-card">
+      <div class="card-media">
+        <img
+          *ngIf="item.attachmentUrl"
+          [src]="optimize(item.attachmentUrl)"
+          [alt]="item.title"
+          loading="lazy"
+          decoding="async"
+        />
+        <div *ngIf="!item.attachmentUrl" class="media-fallback">
+          <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="status-pill">{{ item.docType || 'Update' }}</span>
+        <div class="news-meta">{{ item.source }} &bull; {{ item.date }}</div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+      </div>
+    </article>
+  </div>
+</section>

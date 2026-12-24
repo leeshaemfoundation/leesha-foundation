@@ -1,0 +1,132 @@
+<section class="editorial-header" *ngIf="event as evt; else notFound">
+  <div class="container">
+    <a routerLink="/events" class="back-link">&larr; {{ content.eventsPage.bannerTitle }}</a>
+    <div class="badge-row">
+      <span class="tag" [class.tag-upcoming]="evt.statusKey === 'Upcoming'">{{ evt.statusLabel }}</span>
+    </div>
+    <h1>{{ evt.title }}</h1>
+    <div class="meta-pills">
+      <span>{{ evt.date }}</span>
+      <span>&bull;</span>
+      <span>{{ evt.location }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" *ngIf="event as evt">
+  <div class="container detail-layout">
+    <!-- MAIN STORY & PHOTOS -->
+    <div class="main-col">
+      <div *ngIf="evt.imageUrl" class="cover-wrap" (click)="openLightboxByUrl(evt.imageUrl)">
+        <img
+          [src]="optimize(evt.imageUrl, 1100)"
+          [alt]="evt.title"
+          loading="lazy"
+          decoding="async"
+          class="cover-image"
+        />
+      </div>
+
+      <div class="card story-card">
+        <h2>{{ langService.currentLang === 'te' ? 'ఈవెంట్ వివరాలు' : 'Event Story & Highlights' }}</h2>
+        <p class="summary-text">{{ evt.summary }}</p>
+      </div>
+
+      <div class="photos-section" *ngIf="evt.statusKey === 'Recent'">
+        <h2>
+          {{ langService.currentLang === 'te' ? 'ఈవెంట్ ఫోటోలు' : 'Event Gallery' }}
+          <span class="count-pill" *ngIf="eventPhotos.length > 0">{{ eventPhotos.length }}</span>
+        </h2>
+
+        <div *ngIf="eventPhotos.length === 0" class="card empty-photos">
+          <p>
+            {{
+              langService.currentLang === 'te'
+                ? 'ఈ ఈవెంట్‌కు ఇంకా అదనపు ఫోటోలు అప్‌లోడ్ చేయబడలేదు.'
+                : 'No additional event gallery photos uploaded yet.'
+            }}
+          </p>
+        </div>
+
+        <div *ngIf="eventPhotos.length > 0" class="photo-mosaic">
+          <article
+            *ngFor="let photo of eventPhotos"
+            class="photo-card"
+            (click)="openLightboxByUrl(photo.imageUrl)"
+          >
+            <img
+              *ngIf="photo.imageUrl"
+              [src]="optimize(photo.imageUrl, 600)"
+              [alt]="photo.title"
+              loading="lazy"
+              decoding="async"
+              class="gallery-thumb"
+            />
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR DETAILS CARD -->
+    <aside class="side-col">
+      <div class="card info-sidebar">
+        <h3>{{ langService.currentLang === 'te' ? 'ఈవెంట్ సమాచారం' : 'Event Details' }}</h3>
+        <div class="info-row">
+          <strong>{{ langService.currentLang === 'te' ? 'తేదీ' : 'Date' }}</strong>
+          <span>{{ evt.date }}</span>
+        </div>
+        <div class="info-row">
+          <strong>{{ langService.currentLang === 'te' ? 'ప్రదేశం' : 'Location' }}</strong>
+          <span>{{ evt.location }}</span>
+        </div>
+        <div class="info-row">
+          <strong>{{ langService.currentLang === 'te' ? 'స్థితి' : 'Status' }}</strong>
+          <span>{{ evt.statusLabel }}</span>
+        </div>
+        <div class="info-row">
+          <strong>{{ langService.currentLang === 'te' ? 'సంస్థ' : 'Organized By' }}</strong>
+          <span>{{ content.brand.name }}</span>
+        </div>
+
+        <a routerLink="/contact-us" class="btn btn-primary side-cta">{{ content.nav.contact }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<ng-template #notFound>
+  <section class="section">
+    <div class="container card">
+      <h2>Event Not Found</h2>
+      <p>This event may have been removed or is still loading.</p>
+      <a routerLink="/events" class="btn btn-primary">Back to Events</a>
+    </div>
+  </section>
+</ng-template>
+
+<!-- LIGHTBOX WITH ZOOM + PREV / NEXT -->
+<div class="lightbox" *ngIf="lightboxIndex !== null && allImages[lightboxIndex] as current" (click)="closeLightbox()">
+  <div class="lightbox-toolbar" (click)="$event.stopPropagation()">
+    <span class="lightbox-counter">{{ current.title }} ({{ lightboxIndex + 1 }} / {{ allImages.length }})</span>
+    <div class="toolbar-actions">
+      <button type="button" (click)="zoomOut($event)" title="Zoom Out">&minus;</button>
+      <button type="button" (click)="resetZoom($event)" title="Reset Zoom">{{ (zoomScale * 100) | number:'1.0-0' }}%</button>
+      <button type="button" (click)="zoomIn($event)" title="Zoom In">+</button>
+      <button type="button" class="close-btn" (click)="closeLightbox()" title="Close">&times;</button>
+    </div>
+  </div>
+
+  <button *ngIf="allImages.length > 1" type="button" class="lightbox-nav prev" (click)="prevPhoto($event)" aria-label="Previous image">&lsaquo;</button>
+
+  <div class="lightbox-stage" (click)="$event.stopPropagation()" (wheel)="onWheel($event)">
+    <img
+      [src]="current.url"
+      [alt]="current.title"
+      [style.transform]="'scale(' + zoomScale + ')'"
+      [class.zoomed]="zoomScale > 1"
+      (click)="toggleZoom($event)"
+    />
+  </div>
+
+  <button *ngIf="allImages.length > 1" type="button" class="lightbox-nav next" (click)="nextPhoto($event)" aria-label="Next image">&rsaquo;</button>
+</div>

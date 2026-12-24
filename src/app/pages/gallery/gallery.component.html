@@ -1,0 +1,90 @@
+<section class="editorial-header">
+  <div class="container">
+    <span class="section-eyebrow">{{ content.nav.gallery }}</span>
+    <h1>{{ content.galleryPage.bannerTitle }}</h1>
+    <p>{{ content.galleryPage.bannerDesc }}</p>
+
+    <div class="filter-pills">
+      <button
+        type="button"
+        *ngFor="let cat of categories"
+        [class.active]="selectedCategory === cat"
+        (click)="setCategory(cat)"
+      >
+        {{ cat === 'All' && langService.currentLang === 'te' ? 'అన్నీ' : cat }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div *ngFor="let sec of sections" class="gallery-section">
+      <div class="section-title-row">
+        <div>
+          <h2>{{ sec.title }}</h2>
+          <div *ngIf="sec.subtitle" class="sec-sub">{{ sec.subtitle }}</div>
+        </div>
+        <a *ngIf="sec.eventId" [routerLink]="['/events', sec.eventId]" class="btn btn-outline view-evt-btn">
+          {{ langService.currentLang === 'te' ? 'ఈవెంట్ చూడండి' : 'View Event' }} &rarr;
+        </a>
+      </div>
+
+      <div class="photo-mosaic">
+        <div
+          *ngFor="let photo of sec.photos"
+          class="photo-tile"
+          (click)="openLightbox(photo.imageUrl)"
+        >
+          <img
+            *ngIf="photo.imageUrl"
+            [src]="optimize(photo.imageUrl)"
+            [alt]="photo.title"
+            loading="lazy"
+            decoding="async"
+          />
+          <div *ngIf="!photo.imageUrl" class="media-fallback">
+            <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION" loading="lazy" />
+            <span>{{ photo.title }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-cta">
+  <div class="container cta-box">
+    <div>
+      <h2>{{ langService.currentLang === 'te' ? 'మరిన్ని కథనాలను అన్వేషించండి.' : 'Explore more stories.' }}</h2>
+      <p>{{ content.eventsPage.bannerDesc }}</p>
+    </div>
+    <a routerLink="/events" class="btn btn-accent">{{ content.nav.events }}</a>
+  </div>
+</section>
+
+<div class="lightbox" *ngIf="lightboxIndex !== null && photoItems[lightboxIndex] as current" (click)="closeLightbox()">
+  <div class="lightbox-toolbar" (click)="$event.stopPropagation()">
+    <span class="lightbox-counter">{{ current.title }} ({{ lightboxIndex + 1 }} / {{ photoItems.length }})</span>
+    <div class="toolbar-actions">
+      <button type="button" (click)="zoomOut($event)" title="Zoom Out">&minus;</button>
+      <button type="button" (click)="resetZoom($event)" title="Reset Zoom">{{ (zoomScale * 100) | number:'1.0-0' }}%</button>
+      <button type="button" (click)="zoomIn($event)" title="Zoom In">+</button>
+      <button type="button" class="close-btn" (click)="closeLightbox()" title="Close">&times;</button>
+    </div>
+  </div>
+
+  <button *ngIf="photoItems.length > 1" type="button" class="lightbox-nav prev" (click)="prevPhoto($event)" aria-label="Previous image">&lsaquo;</button>
+
+  <div class="lightbox-stage" (click)="$event.stopPropagation()" (wheel)="onWheel($event)">
+    <img
+      [src]="current.imageUrl"
+      [alt]="current.title"
+      [style.transform]="'scale(' + zoomScale + ')'"
+      [class.zoomed]="zoomScale > 1"
+      (click)="toggleZoom($event)"
+    />
+  </div>
+
+  <button *ngIf="photoItems.length > 1" type="button" class="lightbox-nav next" (click)="nextPhoto($event)" aria-label="Next image">&rsaquo;</button>
+</div>

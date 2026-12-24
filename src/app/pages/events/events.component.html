@@ -1,0 +1,60 @@
+<section class="editorial-header">
+  <div class="container">
+    <span class="section-eyebrow">{{ content.nav.events }}</span>
+    <h1>{{ langService.currentLang === 'te' ? 'చిన్న క్షణాలు. ఉమ్మడి లక్ష్యం.' : 'Small moments. Shared purpose.' }}</h1>
+    <p>{{ content.eventsPage.bannerDesc }}</p>
+
+    <div class="filter-pills">
+      <button type="button" [class.active]="statusFilter === 'All'" (click)="setFilter('All')">
+        {{ langService.currentLang === 'te' ? 'అన్నీ' : 'All' }}
+      </button>
+      <button type="button" [class.active]="statusFilter === 'Upcoming'" (click)="setFilter('Upcoming')">
+        {{ langService.currentLang === 'te' ? 'రాబోయేవి' : 'Upcoming' }}
+      </button>
+      <button type="button" [class.active]="statusFilter === 'Recent'" (click)="setFilter('Recent')">
+        {{ langService.currentLang === 'te' ? 'ఇటీవలి' : 'Recent' }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-3">
+    <a *ngFor="let evt of events" [routerLink]="['/events', evt.id]" class="editorial-card">
+      <div class="card-media">
+        <img
+          *ngIf="evt.imageUrl"
+          [src]="optimize(evt.imageUrl)"
+          [alt]="evt.title"
+          loading="lazy"
+          decoding="async"
+        />
+        <div *ngIf="!evt.imageUrl" class="media-fallback">
+          <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="status-pill" [class.upcoming]="evt.statusKey === 'Upcoming'">
+          {{ evt.statusLabel }}
+        </span>
+        <div class="card-meta">{{ evt.date }} &bull; {{ evt.location }}</div>
+        <h3>{{ evt.title }}</h3>
+        <p>{{ evt.summary }}</p>
+        <span class="read-more">
+          {{ langService.currentLang === 'te' ? 'వివరాలు & ఫోటోలు చూడండి' : 'View Event & Photos' }} &rarr;
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="editorial-cta">
+  <div class="container cta-box">
+    <div>
+      <h2>{{ langService.currentLang === 'te' ? 'తదుపరి క్షణాన్ని అర్థవంతంగా మార్చండి.' : 'Make the next moment meaningful.' }}</h2>
+      <p>{{ content.home.ctaDesc }}</p>
+    </div>
+    <a routerLink="/contact-us" class="btn btn-accent">{{ content.nav.contact }}</a>
+  </div>
+</section>
