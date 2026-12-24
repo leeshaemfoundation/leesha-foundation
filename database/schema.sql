@@ -4,6 +4,7 @@
 -- Media Storage: ImageKit.io (stores CDN image_url + imagekit_file_id)
 -- ============================================================================
 
+
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 1. Admin Users (Authentication & Role-Based Access for /admin)
