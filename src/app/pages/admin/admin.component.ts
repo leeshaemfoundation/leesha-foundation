@@ -566,9 +566,14 @@ export class AdminComponent {
   }
 
   deleteEvent(id: string): void {
+    const evt = this.customEvents.find((e) => e.id === id);
+    const eventPhotos = this.getPhotosForEvent(id);
+    const fileIds = [evt?.imagekitFileId, ...eventPhotos.map((p) => p.imagekitFileId)];
+
     this.loadingService.show();
     this.dataService.deleteEvent(id).subscribe({
-      next: () => {
+      next: async () => {
+        await this.imageUpload.deleteFiles(fileIds);
         this.loadingService.hide();
         if (this.selectedEventDetail?.id === id) {
           this.selectedEventDetail = null;
@@ -577,6 +582,7 @@ export class AdminComponent {
           this.editingEventId = null;
           this.resetEventForm();
         }
+        this.uploadMessage = 'Event and its ImageKit photos deleted.';
       },
       error: (err) => {
         this.loadingService.hide();
@@ -628,9 +634,14 @@ export class AdminComponent {
   }
 
   deleteGallery(id: string): void {
+    const item = this.customGallery.find((g) => g.id === id);
     this.loadingService.show();
     this.dataService.deleteGalleryItem(id).subscribe({
-      next: () => this.loadingService.hide(),
+      next: async () => {
+        await this.imageUpload.deleteFiles([item?.imagekitFileId]);
+        this.loadingService.hide();
+        this.uploadMessage = 'Photo deleted from database and ImageKit.';
+      },
       error: (err) => {
         this.loadingService.hide();
         this.uploadError = err?.message || 'Failed to delete media item.';
@@ -671,9 +682,14 @@ export class AdminComponent {
   }
 
   deleteNewsLetter(id: string): void {
+    const item = this.customNewsLetters.find((n) => n.id === id);
     this.loadingService.show();
     this.dataService.deleteNewsLetter(id).subscribe({
-      next: () => this.loadingService.hide(),
+      next: async () => {
+        await this.imageUpload.deleteFiles([item?.imagekitFileId]);
+        this.loadingService.hide();
+        this.uploadMessage = 'News / Letter and attachment deleted.';
+      },
       error: (err) => {
         this.loadingService.hide();
         this.uploadError = err?.message || 'Failed to delete news/letter.';

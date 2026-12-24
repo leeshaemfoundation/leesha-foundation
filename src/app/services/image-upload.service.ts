@@ -106,6 +106,44 @@ export class ImageUploadService {
   }
 
   /**
+   * Deletes a single file from ImageKit by fileId (best-effort; ignores manual URLs or missing files).
+   */
+  async deleteFile(fileId?: string): Promise<void> {
+    if (!fileId || fileId === 'manual-url' || !CONSTANTS.imagekit.privateKey) {
+      return;
+    }
+
+    try {
+      const authHeader = `Basic ${btoa(`${CONSTANTS.imagekit.privateKey}:`)}`;
+      const response = await fetch(
+        `https://api.imagekit.io/v1/files/${encodeURIComponent(fileId)}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: authHeader
+          }
+        }
+      );
+
+      if (!response.ok && response.status !== 404) {
+        console.warn(`ImageKit delete returned ${response.status} for fileId=${fileId}`);
+      }
+    } catch (err) {
+      console.warn(`ImageKit delete failed for fileId=${fileId}`, err);
+    }
+  }
+
+  /**
+   * Deletes multiple files from ImageKit by their fileIds.
+   */
+  async deleteFiles(fileIds: Array<string | undefined>): Promise<void> {
+    const uniqueIds = Array.from(
+      new Set(fileIds.filter((id): id is string => Boolean(id && id !== 'manual-url')))
+    );
+    await Promise.all(uniqueIds.map((id) => this.deleteFile(id)));
+  }
+
+  /**
    * Compresses and uploads multiple files in sequence with progress callback.
    */
   async uploadMultiple(
