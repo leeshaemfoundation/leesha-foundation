@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:gh-pages": "ng build --base-href /leesha-foundation/ && cp dist/leesha-empowerment-foundation/index.html dist/leesha-empowerment-foundation/404.html",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

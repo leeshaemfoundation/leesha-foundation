@@ -1,29 +1,33 @@
 <section class="hero">
+  <div class="hero-glow"></div>
   <div class="container hero-grid">
     <div class="hero-content">
       <span class="hero-badge">{{ content.brand.name }}</span>
       <h1>{{ content.brand.tagline }}</h1>
       <p>{{ content.brand.description }}</p>
       <div class="hero-actions">
-        <a routerLink="/initiatives" class="btn btn-accent">{{ content.home.exploreBtn }}</a>
+        <a routerLink="/initiatives" class="btn btn-gold">{{ content.home.exploreBtn }}</a>
         <a routerLink="/contact-us" class="btn btn-hero-outline">{{ content.home.contactBtn }}</a>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-card">
-        <div class="hero-logo-wrap">
-          <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="hero-logo" />
-        </div>
-        <div class="hero-card-eyebrow">{{ content.home.heroCardEyebrow }}</div>
-        <h3>{{ content.home.heroCardTitle }}</h3>
-        <p>{{ content.home.heroCardDesc }}</p>
-        <div class="mini-stats">
-          <div *ngFor="let stat of stats | slice:0:2" class="mini-stat">
-            <strong>{{ stat.value }}</strong>
-            <span>{{ stat.label }}</span>
-          </div>
-        </div>
+    <div class="hero-emblem-stage">
+      <div class="emblem-halo">
+        <div class="emblem-ring-outer"></div>
+        <img src="assets/logo.jpg" alt="LEESHA EMPOWERMENT FOUNDATION Logo" class="hero-logo-grand" />
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero-ribbon">
+    <div class="ribbon-intro">
+      <span class="ribbon-eyebrow">{{ content.home.heroCardEyebrow }}</span>
+      <strong>{{ content.home.heroCardTitle }}</strong>
+    </div>
+    <div class="ribbon-stats">
+      <div *ngFor="let stat of stats | slice:0:3" class="ribbon-stat">
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
       </div>
     </div>
   </div>
